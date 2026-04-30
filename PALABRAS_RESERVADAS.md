@@ -1,7 +1,7 @@
-# 15 Palabras Reservadas de AstroLang
+# 15 Palabras Reservadas de Inter_Lexer
 
 ## Descripción
-Las palabras reservadas de AstroLang están inspiradas en conceptos de la película Interstellar. Todas cumplen con la restricción de máximo 10 caracteres para identificadores.
+Las palabras reservadas de Inter_Lexer están inspiradas en conceptos de la película Interstellar. Todas cumplen con la restricción de máximo 10 caracteres para identificadores.
 
 ## Listado Completo
 

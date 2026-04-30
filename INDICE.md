@@ -1,4 +1,4 @@
-# 📖 Índice de Documentación - Proyecto AstroLang
+# 📖 Índice de Documentación - Proyecto Inter_Lexer
 
 ## 🗂️ Estructura de Archivos
 

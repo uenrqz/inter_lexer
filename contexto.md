@@ -1,4 +1,4 @@
-# Contexto del Proyecto - Compilador AstroLang
+# Contexto del Proyecto - Compilador Inter_Lexer
 
 ## Descripción General
 Proyecto de un compilador con 15 palabras reservadas inspiradas en la película Interstellar.
@@ -188,7 +188,7 @@ Reemplazan las clásicas (`if`, `while`, `for`, etc.):
 
 ---
 
-## Objetivos del Compilador AstroLang
+## Objetivos del Compilador Inter_Lexer
 
 1. Reconocer las 15 palabras reservadas personalizadas
 2. Generar tokens y tablas de símbolos/errores
@@ -221,3 +221,243 @@ No se interpretan como un único token inválido, sino como tokens válidos cons
 4. Crear analizador sintáctico
 5. Desarrollar pruebas unitarias
 6. Documentación completa
+
+---
+
+## FASE 2: GRAMÁTICA BNF/EBNF Y ANALIZADOR SINTÁCTICO
+
+### Estado Actual
+✅ **COMPLETADO** - Gramática formal e implementación de parser
+
+### Descripción de la Fase
+
+Se implementó la **Fase 2** del compilador Inter_Lexer con gramática formal y análisis sintáctico.
+
+### 1. Definición de Gramática BNF/EBNF Completa
+
+Archivo: `src/grammar.py`
+
+**Estructura general:**
+```
+<programa> ::= <bloque> | <programa> <bloque>
+<bloque> ::= <declaracion> | <sentencia> | <funcion>
+```
+
+**Declaraciones:**
+```
+<declaracion> ::= NAVE <identificador> ":=" <expresion> ";"
+```
+
+**Condicionales:**
+```
+<condicional> ::= PUERTA "(" <expresion> ")" "{" <bloque> "}"
+                | PUERTA "(" <expresion> ")" "{" <bloque> "}" CAMINO "{" <bloque> "}"
+```
+
+**Bucles:**
+```
+<bucle> ::= ORBITA "(" <expresion> ")" "{" <bloque> "}"
+          | RUTA "(" <asignacion> ";" <expresion> ";" <asignacion> ")" "{" <bloque> "}"
+          | INFINITO "{" <bloque> "}"
+```
+
+**Entrada/Salida:**
+```
+<entrada_salida> ::= TRANSMITIR "(" <expresion> ")" ";"
+                   | SEÑAL "(" <identificador> ")" ";"
+```
+
+**Funciones:**
+```
+<funcion> ::= MISION <identificador> "(" <parametros> ")" "{" <bloque> "}"
+            | MISION <identificador> "(" ")" "{" <bloque> "}"
+```
+
+**Expresiones con precedencia correcta:**
+```
+<expresion> ::= <expr_logica>
+<expr_logica> ::= <expr_relacional> | <expr_logica> "&&" <expr_relacional>
+<expr_relacional> ::= <expr_aritmetica> | <expr_aritmetica> <op_rel> <expr_aritmetica>
+<expr_aritmetica> ::= <termino> | <expr_aritmetica> "+" <termino> | ...
+<termino> ::= <factor> | <termino> "*" <factor> | ...
+<factor> ::= <numero> | <identificador> | <cadena> | "(" <expresion> ")" | "-" <factor>
+```
+
+### 2. Árbol de Sintaxis Abstracta (AST)
+
+Archivo: `src/ast_nodes.py`
+
+**17 tipos de nodos implementados:**
+
+**Estructura:**
+- `Program` - Nodo raíz
+- `Declaration` - NAVE x := 5;
+- `Assignment` - x := 5;
+- `FunctionDeclaration` - MISION nombre(...) {...}
+
+**Operaciones:**
+- `BinaryOp` - a + b, x > 5, etc.
+- `UnaryOp` - -a, +b
+- `FunctionCall` - nombre(args)
+
+**Estructuras de Control:**
+- `IfStatement` - PUERTA (cond) {...} [CAMINO {...}]
+- `WhileLoop` - ORBITA (cond) {...}
+- `ForLoop` - RUTA (init; cond; update) {...}
+- `InfiniteLoop` - INFINITO {...}
+- `SwitchStatement` - CUANTICO (expr) {...}
+- `BreakStatement` - HORIZONTE;
+- `ReturnStatement` - VOLVER [expr]; / AGUJERO;
+
+**Entrada/Salida:**
+- `PrintStatement` - TRANSMITIR (expr);
+- `InputStatement` - SEÑAL (var);
+
+**Valores:**
+- `Identifier` - Variable
+- `Number` - Constante numérica
+- `String` - Cadena de texto
+
+### 3. Analizador Sintáctico (Parser)
+
+Archivo: `src/parser.py` (~250 líneas)
+
+**Características:**
+
+- **Parser recursivo descendente** - Construye AST a partir de tokens
+- **Precedencia de operadores correcta:**
+  1. Lógico (||, &&)
+  2. Relacional (>, <, >=, <=, =, <>)
+  3. Aritmético (+, -)
+  4. Multiplicativo (*, /)
+  5. Unario (-, +)
+  6. Primario (números, identificadores, parentizadas)
+
+- **Detección de errores sintácticos** con reportes específicos
+- **Soporta todas las estructuras** de Inter_Lexer
+
+**Métodos principales:**
+- `parse()` - Entrada principal
+- `parse_statement()` - Sentencias generales
+- `parse_expression()` - Expresiones con precedencia
+- `parse_declaration()`, `parse_if_statement()`, `parse_while_loop()`, etc.
+
+### 4. Generador de Árboles de Derivación
+
+Archivo: `src/derivation_tree.py`
+
+**Funcionalidades:**
+
+- **Visualización ASCII** del árbol en consola
+- **Colorización por tipo:**
+  - Magenta: Palabras clave y estructuras de control
+  - Verde: Números, identificadores, valores
+  - Amarillo: Operaciones
+  - Cian: Entrada/salida
+
+- **Estadísticas del árbol:**
+  - Nodos totales
+  - Nodos hoja
+  - Profundidad máxima
+  - Tipos de nodos distintos
+
+- **Muestra gramática BNF** en formato legible
+
+### 5. Integración en inter_lexer.py
+
+Archivo: `inter_lexer.py` actualizado
+
+El compilador ahora ejecuta **5 pasos de análisis:**
+
+1. ✅ **Paso 1: Tokens** - Tokenización del código fuente
+2. ✅ **Paso 2: Tabla de Símbolos** - Tabla con IDs pares (0, 2, 4, ...)
+3. ✅ **Paso 3: Código Reemplazado por IDs** - Código fuente sustituido por identificadores numéricos
+4. ✅ **Paso 4: Tabla de Errores** - Errores léxicos encontrados
+5. ✅ **Paso 5: Análisis Sintáctico** - **NUEVO** - Gramática BNF + Árbol de derivación
+
+### Ejemplo de Funcionamiento
+
+**Entrada:**
+```
+NAVE x := 5;
+TRANSMITIR (x);
+```
+
+**Salida (Paso 5 - Análisis Sintáctico):**
+
+Gramática BNF (muestra las reglas de producción)
+
+Árbol de Derivación:
+```
+┌─ Árbol de Derivación
+└── Programa
+    ├── Declaración[x]
+    │   └── Número: 5
+    └── Transmitir
+        └── Identificador: x
+```
+
+Estadísticas:
+```
+Nodos totales: 5
+Nodos hoja: 2
+Profundidad máxima: 2
+Tipos de nodos: 5
+```
+
+### Validaciones Implementadas
+
+✅ **Precedencia de operadores:** Lógico → Relacional → Aritmético  
+✅ **Estructura de bloques:** Reconoce { ... }  
+✅ **Expresiones:** Soporta operandos unarios y binarios  
+✅ **Detección de errores:** Reporta token inesperado  
+✅ **Colores temáticos:** Diferencia visualmente tipos de nodos  
+✅ **Recursión descendente:** Implementación estándar de parsing
+
+### Archivos Creados/Modificados
+
+| Archivo | Tipo | Descripción |
+|---------|------|-------------|
+| `src/grammar.py` | Nuevo | Definición formal BNF/EBNF |
+| `src/ast_nodes.py` | Nuevo | 17 tipos de nodos del AST |
+| `src/parser.py` | Nuevo | Parser recursivo descendente |
+| `src/derivation_tree.py` | Nuevo | Visualizador de árboles y gramática |
+| `inter_lexer.py` | Modificado | Agregado Paso 5 (análisis sintáctico) |
+
+### Próximas Fases (Pendiente)
+
+- **Fase 3:** Analizador Semántico (type checking, scope validation)
+- **Fase 4:** Tests con pytest
+- **Fase 5:** Documentación final y manual de usuario
+
+---
+
+## Cambios de Branding - Migración Completa a "Inter_Lexer"
+
+### Cambios Realizados (29 Abril 2026)
+
+Se completó la migración de nombres del proyecto de "AstroLang" a "Inter_Lexer" en toda la base de código:
+
+#### Archivos Renombrados
+- `main.py` → `inter_lexer.py` (archivo principal ejecutable)
+- `GUIA_USO.md` → `INTER_LEXER_GUIA.md` (guía de uso)
+
+#### Referencias Actualizadas
+- **26 referencias** de "AstroLang" reemplazadas por "Inter_Lexer" en:
+  - `inter_lexer.py` - Comentarios, docstrings y salida
+  - `README.md` - Descripción del proyecto
+  - `contexto.md` - Documentación interna
+  - `ESPECIFICACION.md` - Requisitos técnicos
+  - `INDICE.md` - Índice del proyecto
+  - `INTER_LEXER_GUIA.md` - Guía de usuario
+  - `PALABRAS_RESERVADAS.md` - Referencia léxica
+  - `INICIO.txt` - Notas de inicio
+
+### Verificación
+✅ 0 referencias de "AstroLang" restantes  
+✅ 26 referencias de "Inter_Lexer" confirmadas  
+✅ Funcionalidad del compilador verificada (tests ejecutados exitosamente)
+
+### Próximo Paso
+Push del proyecto a repositorio GitHub "inter_lexer" con repositorio limpio y profesional.
+

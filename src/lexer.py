@@ -1,5 +1,5 @@
 """
-lexer.py - Analizador Léxico (Lexer) para AstroLang
+lexer.py - Analizador Léxico (Lexer) para Inter_Lexer
 Migrado desde C++ a Python
 """
 
@@ -13,7 +13,7 @@ from .errors import ErrorCode, ErrorTable
 
 
 class Lexer:
-    """Analizador léxico que tokeniza código fuente de AstroLang"""
+    """Analizador léxico que tokeniza código fuente de Inter_Lexer"""
     
     # Patrones regex
     IDENTIFIER_PATTERN = re.compile(r'^[A-Za-z][A-Za-z0-9]*$')

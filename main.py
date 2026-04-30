@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AstroLang - Compilador Léxico Inspirado en Interstellar
+Inter_Lexer - Compilador Léxico Inspirado en Interstellar
 Migración de C++ a Python con colores temática Interstellar
 """
 

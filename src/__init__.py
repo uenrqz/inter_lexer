@@ -1,5 +1,5 @@
 """
-AstroLang - Compilador inspirado en Interstellar
+Inter_Lexer - Compilador inspirado en Interstellar
 Paquete principal con analizador léxico
 """
 

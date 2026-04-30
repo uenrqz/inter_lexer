@@ -1,11 +1,11 @@
-# Guía de Uso - Lexer AstroLang
+# Guía de Uso - Lexer Inter_Lexer
 
 ## 🚀 Inicio Rápido
 
 ### Opción 1: Interfaz Interactiva Completa
 ```bash
-cd AstroLang
-python3 main.py
+cd Inter_Lexer
+python3 inter_lexer.py
 ```
 
 **Menú disponible:**
@@ -71,7 +71,7 @@ for error in lexer.error_table.get_errors():
 ### Desde Consola
 
 ```bash
-$ python3 main.py
+$ python3 inter_lexer.py
 > NAVE contador := 10
 > RUTA i := 1 .. 5
 >   TRANSMITIR i
@@ -81,7 +81,7 @@ $ python3 main.py
 
 ---
 
-## 🔤 Sintaxis AstroLang
+## 🔤 Sintaxis Inter_Lexer
 
 ### 15 Palabras Reservadas
 
@@ -152,7 +152,7 @@ Guardar como: `programa.astro`
 
 Ejecutar:
 ```bash
-python3 main.py programa.astro
+python3 inter_lexer.py programa.astro
 ```
 
 ---

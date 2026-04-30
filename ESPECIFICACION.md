@@ -1,4 +1,4 @@
-# Especificación Técnica - Compilador AstroLang
+# Especificación Técnica - Compilador Inter_Lexer
 
 ## Categorías de Tokens
 

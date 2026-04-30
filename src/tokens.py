@@ -1,6 +1,6 @@
 """
 tokens.py - Definiciones de tipos de token y clase Token
-Parte del compilador AstroLang
+Parte del compilador Inter_Lexer
 """
 
 from enum import Enum
@@ -60,7 +60,7 @@ class Token:
         return f"{self.type.value} {self.lexeme}"
 
 
-# Palabras reservadas de AstroLang (15 palabras tema Interstellar)
+# Palabras reservadas de Inter_Lexer (15 palabras tema Interstellar)
 # Nota: Todas deben tener 10 caracteres o menos para cumplir con validaciones
 RESERVED_WORDS = {
     # Condicionales (2)

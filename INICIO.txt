@@ -62,7 +62,7 @@ Este archivo contiene información sobre cómo comenzar con el proyecto.
 
 📁 ESTRUCTURA DEL PROYECTO:
 
-   AstroLang/
+   Inter_Lexer/
    ├── INICIO.txt                 ← Tú estás aquí
    ├── INDICE.md                  ← Índice de documentación
    ├── README.md                  ← Introducción
@@ -140,5 +140,5 @@ Este archivo contiene información sobre cómo comenzar con el proyecto.
 ¡Bienvenido al viaje de crear tu propio compilador! 🚀
 
 "No vamos a salvar a la raza humana viajando a través de un agujero de gusano
-en AstroLang" - pero sí crearemos un compilador increíble. 🌌
+en Inter_Lexer" - pero sí crearemos un compilador increíble. 🌌
 

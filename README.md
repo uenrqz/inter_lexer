@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# AstroLang - Compilador Léxico
+# Inter_Lexer - Compilador Léxico
 
 Compilador léxico inspirado en conceptos de la película **Interstellar**, implementado en Python.
 
@@ -11,7 +11,7 @@ Compilador léxico inspirado en conceptos de la película **Interstellar**, impl
 ## 🚀 Uso
 
 ```bash
-python3 main.py
+python3 inter_lexer.py
 ```
 
 El programa solicitará código línea por línea. Ingrese su código y presione **Ctrl+D** (macOS/Linux) o **Ctrl+Z** (Windows) para finalizar y analizar.
@@ -63,7 +63,7 @@ src/
   ├── errors.py        # Manejo de errores
   └── lexer.py         # Analizador léxico principal
 
-main.py               # Programa principal
+inter_lexer.py               # Programa principal
 ```
 
 ## 🔍 Ejemplo Completo

@@ -1,8 +1,8 @@
-# Analizador Léxico de AstroLang (Python)
+# Analizador Léxico de Inter_Lexer (Python)
 
 ## Descripción
 
-Implementación en Python del analizador léxico para el compilador AstroLang, migrado desde C++ a Python 3.8+.
+Implementación en Python del analizador léxico para el compilador Inter_Lexer, migrado desde C++ a Python 3.8+.
 
 ## Archivos
 

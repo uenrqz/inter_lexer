@@ -1,6 +1,6 @@
 """
 errors.py - Definiciones de códigos de error y manejo de errores
-Parte del compilador AstroLang
+Parte del compilador Inter_Lexer
 """
 
 from enum import Enum

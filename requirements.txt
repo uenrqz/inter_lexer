@@ -1,4 +1,4 @@
-# Dependencias para AstroLang Lexer
+# Dependencias para Inter_Lexer Lexer
 # Python 3.8+
 
 # No hay dependencias externas requeridas

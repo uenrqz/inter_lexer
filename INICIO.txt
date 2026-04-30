@@ -1,0 +1,144 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     🌌 BIENVENIDO A ASTROLANG 🌌                          ║
+║                  Compilador Inspirado en Interstellar                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Este archivo contiene información sobre cómo comenzar con el proyecto.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 DOCUMENTACIÓN DISPONIBLE:
+
+   1. INDICE.md                    ← COMIENZA AQUÍ (Índice de todos los archivos)
+   2. README.md                    ← Introducción rápida (5 minutos)
+   3. contexto.md                  ← Contexto completo (15 minutos)
+   4. ESPECIFICACION.md            ← Especificación técnica (referencia)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 GUÍA DE LECTURA RÁPIDA:
+
+   Si tienes 5 minutos:  Lee README.md
+   Si tienes 15 minutos: Lee README.md + contexto.md
+   Si tienes 30 minutos: Lee todo + estudia ESPECIFICACION.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 LAS 15 PALABRAS RESERVADAS EN UN VISTAZO:
+
+   PUERTA → if                    HORIZONTE → break
+   CAMINO → else                  CUANTICO → switch
+   ORBITA → while                 TIEMPORELATIVO → while true
+   TRAYECTORIA → for              DIMENSION → class/struct
+   MISION → function              ESTACION → module
+   VOLVER → return                NAVE → var
+   AGUJERO → end                  TRANSMITIR → print
+                                   SEÑAL → input
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ ESTADO ACTUAL (Abril 28, 2026):
+
+   Fase 1 - PREPARACIÓN: ✅ COMPLETADA
+   ├─ Contexto documentado
+   ├─ 15 palabras reservadas definidas
+   ├─ Especificaciones detalladas
+   ├─ Plan de implementación creado
+   └─ Documentación de referencia
+
+   Fase 2 - ANALIZADOR LÉXICO: ⏳ Por iniciar
+   ├─ tokens.py
+   ├─ errors.py
+   └─ lexer.py
+
+   Fase 3 - PRUEBAS: ⏳ Por iniciar
+   └─ test_lexer.py
+
+   Fase 4 - DOCUMENTACIÓN: ⏳ Por iniciar
+   ├─ manual_usuario.md
+   └─ documento_tecnico.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 ESTRUCTURA DEL PROYECTO:
+
+   AstroLang/
+   ├── INICIO.txt                 ← Tú estás aquí
+   ├── INDICE.md                  ← Índice de documentación
+   ├── README.md                  ← Introducción
+   ├── contexto.md                ← Contexto completo
+   ├── ESPECIFICACION.md          ← Especificación técnica
+   ├── plan.md (en session)       ← Plan por fases
+   │
+   ├── src/                       ← Código fuente (por crear)
+   │   ├── tokens.py
+   │   ├── errors.py
+   │   └── lexer.py
+   │
+   ├── tests/                     ← Pruebas (por crear)
+   │   ├── test_lexer.py
+   │   └── samples/
+   │
+   ├── docs/                      ← Documentación adicional (por crear)
+   │   ├── manual_usuario.md
+   │   └── documento_tecnico.md
+   │
+   ├── requirements.txt           ← Dependencias Python (por crear)
+   └── venv/                      ← Entorno virtual Python
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 PRINCIPALES CONCEPTOS:
+
+   1. MAXIMAL MUNCH
+      El lexer reconoce la secuencia más larga posible
+      Ejemplo: ":=" se reconoce como un operador, no como ":" + "="
+
+   2. TABLA DE SÍMBOLOS
+      Registro de tokens únicos con IDs pares (0, 2, 4, ...)
+
+   3. TABLA DE ERRORES
+      Registro de errores encontrados con códigos E001-E006
+
+   4. VALIDACIONES
+      • Identificadores: max 10 caracteres, empiezan con letra
+      • Números: rango 0-100
+      • Cadenas: entre comillas dobles, deben estar cerradas
+      • Símbolos: deben estar en lista permitida
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💻 PRÓXIMOS PASOS:
+
+   1. Abre INDICE.md para ver el índice completo de documentación
+   2. Lee contexto.md para entender los requerimientos
+   3. Estudia ESPECIFICACION.md para detalles técnicos
+   4. Revisa plan.md para la hoja de ruta
+   5. ¡Comienza a programar!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 PREGUNTAS FRECUENTES:
+
+   P: ¿Cuántas palabras reservadas tiene?
+   R: 15 palabras inspiradas en la película Interstellar
+
+   P: ¿Cuál es el rango válido para números?
+   R: 0 a 100 (inclusive)
+
+   P: ¿Cuál es la longitud máxima de identificadores?
+   R: 10 caracteres
+
+   P: ¿Qué lenguaje se utiliza?
+   R: Python 3.8+
+
+   P: ¿Qué herramientas se necesitan?
+   R: Python, VS Code (opcional), pytest para pruebas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+¡Bienvenido al viaje de crear tu propio compilador! 🚀
+
+"No vamos a salvar a la raza humana viajando a través de un agujero de gusano
+en AstroLang" - pero sí crearemos un compilador increíble. 🌌
+

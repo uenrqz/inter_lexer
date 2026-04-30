@@ -1,0 +1,13 @@
+# Dependencias para AstroLang Lexer
+# Python 3.8+
+
+# No hay dependencias externas requeridas
+# El lexer utiliza solo librerías estándar de Python:
+# - re (expresiones regulares)
+# - enum (enumeraciones)
+# - dataclasses (estructuras de datos)
+# - typing (anotaciones de tipo)
+
+# Para desarrollo y pruebas (opcional):
+# pytest==7.3.1
+# pytest-cov==4.1.0

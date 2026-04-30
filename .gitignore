@@ -1,0 +1,33 @@
+# Entorno virtual
+venv/
+env/
+ENV/
+.venv
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE y editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Directorios temporales
+.tmp/
+temp/
+tmp/
+
+# Archivos de prueba locales
+*.log
+debug.txt

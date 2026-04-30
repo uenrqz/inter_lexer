@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AstroLang - Compilador Léxico
 
 Compilador léxico inspirado en conceptos de la película **Interstellar**, implementado en Python.
@@ -107,3 +108,6 @@ Ulises Pineda Enríquez - Proyecto de Compiladores, 7mo Semestre
 
 **Versión:** 1.0  
 **Estado:** Analizador Léxico Completado ✅
+=======
+
+>>>>>>> ab35e780739cf96476bf67eb7db72fe6cc4c2450

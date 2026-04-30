@@ -1,15 +1,213 @@
-MISION calcular
-  NAVE resultado := 0
-  
-  PUERTA x > 100
-    resultado := 100
-  CAMINO
-    resultado := x
-  AGUJERO
-  
-  VOLVER resultado
+# ═══════════════════════════════════════════════════════════════════════════
+# EJEMPLO COMPLETO EN INTER_LEXER
+# Demostración de TODAS las operaciones soportadas
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────
+# 1. OPERACIONES ARITMÉTICAS
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== OPERACIONES ARITMÉTICAS ===" ;
+
+# Suma
+a := 10 ;
+b := 5 ;
+suma := a + b ;
+TRANSMITIR "10 + 5 = " ;
+TRANSMITIR (suma) ;
+
+# Resta
+resta := a - b ;
+TRANSMITIR "10 - 5 = " ;
+TRANSMITIR (resta) ;
+
+# Multiplicación
+mult := a * b ;
+TRANSMITIR "10 * 5 = " ;
+TRANSMITIR (mult) ;
+
+# División
+div := a / b ;
+TRANSMITIR "10 / 5 = " ;
+TRANSMITIR (div) ;
+
+# ─────────────────────────────────────────────────────────────────────────
+# 2. OPERACIONES DE COMPARACIÓN
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== OPERACIONES DE COMPARACIÓN ===" ;
+
+x := 15 ;
+y := 20 ;
+
+# Mayor que
+PUERTA (x > y)
+  TRANSMITIR "15 > 20: verdadero"
+CAMINO
+  TRANSMITIR "15 > 20: falso"
 AGUJERO
 
-RUTA i := 1 .. 10
-  TRANSMITIR i
+# Menor que
+PUERTA (x < y)
+  TRANSMITIR "15 < 20: verdadero"
+CAMINO
+  TRANSMITIR "15 < 20: falso"
 AGUJERO
+
+# Igual
+PUERTA (x = y)
+  TRANSMITIR "15 = 20: verdadero"
+CAMINO
+  TRANSMITIR "15 = 20: falso"
+AGUJERO
+
+# Diferente
+PUERTA (x <> y)
+  TRANSMITIR "15 <> 20: verdadero"
+CAMINO
+  TRANSMITIR "15 <> 20: falso"
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 3. OPERACIONES LÓGICAS
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== OPERACIONES LÓGICAS ===" ;
+
+esEstudiante := 1 ;
+tieneCarnet := 0 ;
+
+# AND lógico
+PUERTA (esEstudiante = 1 && tieneCarnet = 1)
+  TRANSMITIR "AND: ambas verdaderas"
+CAMINO
+  TRANSMITIR "AND: alguna falsa"
+AGUJERO
+
+# OR lógico
+PUERTA (esEstudiante = 1 || tieneCarnet = 1)
+  TRANSMITIR "OR: al menos una verdadera"
+CAMINO
+  TRANSMITIR "OR: ambas falsas"
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 4. CONDICIONALES ANIDADOS
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== CONDICIONALES ANIDADOS ===" ;
+
+calificacion := 85 ;
+
+PUERTA (calificacion >= 90)
+  TRANSMITIR "Sobresaliente"
+CAMINO
+  PUERTA (calificacion >= 80)
+    TRANSMITIR "Notable"
+  CAMINO
+    PUERTA (calificacion >= 70)
+      TRANSMITIR "Aprobado"
+    CAMINO
+      TRANSMITIR "Reprobado"
+    AGUJERO
+  AGUJERO
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 5. BUCLES - WHILE
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== BUCLE WHILE ===" ;
+
+contador := 0 ;
+ORBITA (contador < 5)
+  TRANSMITIR (contador) ;
+  contador := contador + 1
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 6. BUCLES - FOR
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== BUCLE FOR ===" ;
+
+RUTA i := 1 .. 5
+  TRANSMITIR (i) ;
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 7. SUMA ACUMULATIVA CON BUCLE
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== SUMA ACUMULATIVA 1 A 10 ===" ;
+
+suma_total := 0 ;
+RUTA num := 1 .. 10
+  suma_total := suma_total + num ;
+AGUJERO
+TRANSMITIR "Suma: " ;
+TRANSMITIR (suma_total) ;
+
+# ─────────────────────────────────────────────────────────────────────────
+# 8. FUNCIONES
+# ─────────────────────────────────────────────────────────────────────────
+
+MISION cuadrado (numero)
+  resultado := numero * numero ;
+  VOLVER (resultado) ;
+AGUJERO
+
+MISION es_mayor (a, b)
+  PUERTA (a > b)
+    VOLVER (1)
+  CAMINO
+    VOLVER (0)
+  AGUJERO
+AGUJERO
+
+TRANSMITIR "=== FUNCIONES ===" ;
+
+resultado_cuadrado := cuadrado (7) ;
+TRANSMITIR "7 al cuadrado: " ;
+TRANSMITIR (resultado_cuadrado) ;
+
+resultado_comparacion := es_mayor (20, 15) ;
+TRANSMITIR "¿20 > 15?: " ;
+TRANSMITIR (resultado_comparacion) ;
+
+# ─────────────────────────────────────────────────────────────────────────
+# 9. TABLA DE MULTIPLICAR
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== TABLA DE MULTIPLICAR DEL 5 ===" ;
+
+numero_tabla := 5 ;
+RUTA i := 1 .. 10
+  resultado_tabla := numero_tabla * i ;
+  TRANSMITIR (numero_tabla) ;
+  TRANSMITIR " * " ;
+  TRANSMITIR (i) ;
+  TRANSMITIR " = " ;
+  TRANSMITIR (resultado_tabla) ;
+AGUJERO
+
+# ─────────────────────────────────────────────────────────────────────────
+# 10. BUCLE INFINITO CON BREAK
+# ─────────────────────────────────────────────────────────────────────────
+
+TRANSMITIR "=== BUCLE INFINITO CON BREAK ===" ;
+
+contador_inf := 0 ;
+INFINITO
+  TRANSMITIR (contador_inf) ;
+  contador_inf := contador_inf + 1 ;
+  PUERTA (contador_inf >= 5)
+    HORIZONTE
+  AGUJERO
+AGUJERO
+
+# ═══════════════════════════════════════════════════════════════════════════
+# FIN DEL PROGRAMA
+# ═══════════════════════════════════════════════════════════════════════════
+
+TRANSMITIR "=== FIN DEL PROGRAMA ===" ;

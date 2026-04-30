@@ -12,6 +12,7 @@ Estructura de un compilador real:
 from src.lexer import Lexer
 from src.parser import Parser
 from src.derivation_tree import DerivationTree, GrammarVisualizer
+from src.semantic_analyzer import SemanticAnalyzer
 
 # Códigos ANSI de color - Temática Interstellar
 CIAN = "\033[36m"      # Tokens y símbolos (espacio)
@@ -156,11 +157,34 @@ def main():
         print(f"  Profundidad máxima: {colored(str(stats['max_depth']), VERDE)}")
         print(f"  Tipos de nodos: {colored(str(len(stats['node_types'])), VERDE)}")
     
-    # FASE 3: ANÁLISIS SEMÁNTICO (Futuro - por ahora vacío)
+    # FASE 3: ANÁLISIS SEMÁNTICO
     print(f"\n{colored('='*60, CIAN)}")
     print(colored("FASE 3: ANÁLISIS SEMÁNTICO", CIAN + NEGRITA))
     print(colored('='*60, CIAN))
-    print(colored("(Pendiente de implementación)", AMARILLO))
+    
+    semantic_analyzer = SemanticAnalyzer()
+    semantic_error_table = semantic_analyzer.analyze(ast) if ast and ast.children else None
+    
+    if semantic_error_table and semantic_error_table.has_errors():
+        print(f"\n{colored('Tabla de Símbolos:', CIAN + NEGRITA)}")
+        print(colored('─' * 60, CIAN))
+        semantic_analyzer.symbol_table.print_table()
+        
+        print(f"\n{colored('Validaciones Semánticas:', CIAN + NEGRITA)}")
+        print(colored('─' * 60, CIAN))
+        print(colored(f"Total de símbolos: {colored(str(len(semantic_analyzer.symbol_table.get_all_symbols())), VERDE)}", CIAN))
+        print(colored(f"Errores encontrados: {colored(str(semantic_error_table.get_error_count()), ROJO)}", CIAN))
+    elif semantic_error_table:
+        print(f"\n{colored('Tabla de Símbolos:', CIAN + NEGRITA)}")
+        print(colored('─' * 60, CIAN))
+        semantic_analyzer.symbol_table.print_table()
+        
+        print(f"\n{colored('Validaciones Semánticas:', CIAN + NEGRITA)}")
+        print(colored('─' * 60, CIAN))
+        print(colored("✓ Todas las validaciones completadas sin errores", VERDE))
+        print(colored(f"Total de símbolos: {colored(str(len(semantic_analyzer.symbol_table.get_all_symbols())), VERDE)}", CIAN))
+    else:
+        print(colored("(AST vacío o error en análisis sintáctico)", AMARILLO))
     
     # PASO 4: TABLA UNIFICADA DE ERRORES DEL COMPILADOR
     print(f"\n{colored('='*60, CIAN)}")
@@ -199,17 +223,19 @@ def main():
             desc_short = error.message[:27] if len(error.message) <= 27 else error.message[:24] + "..."
             print(colored(f"S{i:03d}       {error_type:<20} {desc_short:<30}", ROJO))
     
-    # ERRORES SEMÁNTICOS (Futuro)
-    semantic_errors = []  # Por ahora vacío
-    if semantic_errors:
+    # ERRORES SEMÁNTICOS
+    semantic_errors_list = []
+    if semantic_error_table and semantic_error_table.has_errors():
+        semantic_errors_list = semantic_error_table.get_errors()
         has_errors = True
         print(f"\n{colored('📌 ERRORES SEMÁNTICOS (Análisis Semántico)', ROJO + NEGRITA)}")
         print(colored('─' * 60, ROJO))
-        print(f"{colored('CÓDIGO', BLANCO):<10} {colored('TIPO', BLANCO):<20} {colored('DESCRIPCIÓN', BLANCO):<30}")
+        print(f"{colored('CÓDIGO', BLANCO):<10} {colored('SÍMBOLO', BLANCO):<20} {colored('DESCRIPCIÓN', BLANCO):<30}")
         print(colored('─' * 60, ROJO))
         
-        for i, error in enumerate(semantic_errors, 1):
-            print(colored(f"Sem{i:02d}     {error['type']:<20} {error['message']:<30}", ROJO))
+        for error in semantic_errors_list:
+            desc_short = error.message[:27] if len(error.message) <= 27 else error.message[:24] + "..."
+            print(colored(f"{error.code.value:<10} {error.name:<20} {desc_short:<30}", ROJO))
     
     # RESUMEN FINAL
     print(f"\n{colored('='*60, CIAN)}")
@@ -218,7 +244,7 @@ def main():
     else:
         total_errors = (len(lexer.error_table.get_errors() if lexer.error_table.has_errors() else []) + 
                        len(parser.errors) + 
-                       len(semantic_errors))
+                       len(semantic_errors_list))
         print(colored(f"✗ COMPILACIÓN FALLIDA - {total_errors} error(es) encontrado(s)", ROJO + NEGRITA))
     print(colored('='*60, CIAN))
 

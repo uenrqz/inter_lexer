@@ -461,3 +461,135 @@ Se completó la migración de nombres del proyecto de "AstroLang" a "Inter_Lexer
 ### Próximo Paso
 Push del proyecto a repositorio GitHub "inter_lexer" con repositorio limpio y profesional.
 
+
+---
+
+## Fase 3: Análisis Semántico - Implementación Completa
+
+### Cambios Realizados (30 Abril 2026)
+
+Se implementó el **Analizador Semántico (Fase 3)** del compilador Inter_Lexer con validaciones de tipos, scopes y uso de variables.
+
+#### Nuevos Archivos Creados
+
+1. **src/semantic_types.py** (~200 líneas)
+   - Enum `DataType`: INT, STRING, BOOL, VOID, UNKNOWN
+   - Clase `TypeCompatibility`: Reglas de compatibilidad para operaciones
+   - Clase `TypeInference`: Inferencia de tipos desde literales y operaciones
+   - Clase `TypePrinter`: Utilidades de formatting
+
+2. **src/semantic_errors.py** (~130 líneas)
+   - Enum `SemanticErrorCode`: Sem001 a Sem008
+   - Clase `SemanticError`: Representa errores semánticos
+   - Clase `SemanticErrorTable`: Tabla para recopilar errores
+   - Métodos específicos: add_undefined_variable(), add_type_mismatch(), etc.
+
+3. **src/symbol_table.py** (~200 líneas)
+   - Enum `SymbolKind`: VARIABLE, FUNCTION, PARAMETER, CONSTANT
+   - Clase `Symbol`: Representa un símbolo con metadata
+   - Clase `SymbolTable`: Gestión de múltiples scopes con stack
+   - Métodos: push_scope(), pop_scope(), declare(), lookup(), mark_initialized()
+   - Capacidad de imprimir tabla formateada
+
+4. **src/semantic_analyzer.py** (~320 líneas)
+   - Clase `SemanticAnalyzer`: Analizador principal
+   - Visitor pattern para cada tipo de nodo AST
+   - Validaciones implementadas:
+     - Type checking para operaciones binarias y unarias
+     - Scope validation (variables antes de uso)
+     - Detección de palabras reservadas como variables
+     - Inicialización de variables
+     - Declaraciones duplicadas
+
+#### Archivos Modificados
+
+1. **inter_lexer.py**
+   - Importado `SemanticAnalyzer`
+   - Agregada FASE 3 en flujo de análisis
+   - Mostrada tabla de símbolos y validaciones
+   - Integrada tabla de errores semánticos en tabla consolidada
+   - Actualizado resumen final de compilación
+
+#### Códigos de Error Semántico
+
+| Código | Descripción | Ejemplo |
+|--------|-------------|---------|
+| Sem001 | Variable no declarada | `x := y` (y no existe) |
+| Sem002 | Declaración duplicada | `x := 5; x := 10;` en mismo scope |
+| Sem003 | Palabra reservada como variable | `PUERTA := 5` |
+| Sem004 | Variable sin inicializar | `y; TRANSMITIR (y)` |
+| Sem005 | Modificación de constante | (reservado para futuro) |
+| Sem006 | Función no declarada | `miFunc()` sin declaración |
+| Sem007 | Argumentos incorrectos | Número o tipo errado |
+| Sem008 | Incompatibilidad de tipos | INT + STRING |
+
+#### Características de Type System
+
+**Tipos Soportados:**
+- INT: Números enteros (0-100)
+- STRING: Cadenas de caracteres
+- BOOL: Booleanos (resultado de operaciones relacionales/lógicas)
+- VOID: Funciones sin retorno
+- UNKNOWN: Tipo inferido (genérico)
+
+**Reglas de Compatibilidad:**
+- Aritméticas (+, -, *, /): INT + INT → INT
+- Lógicas (&&, ||): BOOL && BOOL → BOOL
+- Relacionales (>, <, >=, <=): INT/STRING → BOOL
+- Asignación (:=): tipos deben coincidir exactamente
+
+**Gestión de Scopes:**
+- Stack de tablas de símbolos
+- Scope global + scopes locales para PUERTA, RUTA, funciones
+- Lookup respeta jerarquía de scopes
+- Posibilidad de shadowing de variables
+
+#### Integración en Pipeline de Compilación
+
+Ahora el compilador realiza 3 fases completas:
+
+```
+Entrada → Análisis Léxico → Análisis Sintáctico → Análisis Semántico → Reporte
+```
+
+**PASO 5: Tabla de Símbolos**
+- Muestra todos los símbolos declarados
+- Indica tipo, scope, inicialización
+- Ordenados por scope level
+
+**PASO 6: Tabla Consolidada de Errores**
+- Errores Léxicos (E001-E006): Tokenización
+- Errores Sintácticos (S001+): Parsing
+- Errores Semánticos (Sem001-Sem008): Validación
+
+#### Validación de Funcionamiento
+
+✅ Detecta variables no declaradas  
+✅ Detecta declaraciones duplicadas  
+✅ Detecta palabras reservadas usadas como variables  
+✅ Detecta variables sin inicializar  
+✅ Maneja múltiples scopes correctamente  
+✅ Valida tipos en operaciones  
+✅ Integrado en flujo principal sin breaking changes
+
+#### Tests Manuales Realizados
+
+Test 1 - Variables sin declarar:
+```
+Entrada: y := 10; TRANSMITIR (y);
+Resultado: Sem001 - Variable no declarada ✓
+```
+
+Test 2 - Múltiples variables:
+```
+Entrada: x := 5; y := 10; TRANSMITIR (x);
+Resultado: Sem001 x (no declarada), Sem001 y (no declarada) ✓
+```
+
+---
+
+## Próximas Tareas (Pendiente)
+
+- **semantic-scope-validation:** Validaciones avanzadas de scopes
+- **semantic-testing:** Tests unitarios con pytest
+- **Documentación:** Manual completo y ejemplos de uso

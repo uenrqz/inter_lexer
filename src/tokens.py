@@ -60,7 +60,7 @@ class Token:
         return f"{self.type.value} {self.lexeme}"
 
 
-# Palabras reservadas de Inter_Lexer (15 palabras tema Interstellar)
+# Palabras reservadas de Inter_Lexer (18 palabras tema Interstellar)
 # Nota: Todas deben tener 10 caracteres o menos para cumplir con validaciones
 RESERVED_WORDS = {
     # Condicionales (2)
@@ -80,6 +80,11 @@ RESERVED_WORDS = {
     "NAVE": "var",
     "TRANSMITIR": "print",
     "SEÑAL": "input",
+    
+    # Tipos de datos (3) - NUEVOS
+    "TIEMPO": "int",         # Enteros (el tiempo como 5ta dimensión)
+    "VERDAD": "boolean",     # Booleanos (realidad vs ficción)
+    "MENSAJE": "string",     # Cadenas (transmisiones)
     
     # Estructuras de datos (2)
     "DIMENSION": "class",

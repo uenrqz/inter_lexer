@@ -1,7 +1,14 @@
-# Contexto del Proyecto - Compilador Inter_Lexer
+# Inter_Lexer - Compilador Educativo
 
-## Descripción General
-Proyecto de un compilador con 15 palabras reservadas inspiradas en la película Interstellar.
+**Proyecto de Compiladores - 7mo Semestre UMG**  
+**Autor:** Ulises Pineda Enríquez  
+**Versión:** 1.0 - Mayo de 2026
+
+---
+
+## 📚 Bienvenida
+
+**Inter_Lexer** es un compilador educativo completo que demuestra cómo funcionan los compiladores modernos. Implementa un lenguaje de programación personalizado con 18 palabras reservadas inspiradas en la película *Interstellar*.
 
 ---
 
@@ -143,7 +150,7 @@ Se evalúa migrar a **Python + VS Code + PLY** para:
 
 ---
 
-## 15 Palabras Reservadas Personalizadas (Tema: Interstellar)
+## 18 Palabras Reservadas Personalizadas (Tema: Interstellar)
 
 Reemplazan las clásicas (`if`, `while`, `for`, etc.):
 
@@ -174,7 +181,7 @@ Reemplazan las clásicas (`if`, `while`, `for`, etc.):
 - `CUANTICO` → `switch`
 - `TIEMPORELATIVO` → `while true` (bucle infinito)
 
-### **TOTAL: 15 PALABRAS RESERVADAS**
+### **TOTAL: 18 PALABRAS RESERVADAS**
 
 ---
 
@@ -184,13 +191,15 @@ Reemplazan las clásicas (`if`, `while`, `for`, etc.):
 - ✅ Reconoce identificadores, números, cadenas, operadores, símbolos y palabras reservadas
 - ✅ Implementa validaciones: identificadores <= 10 caracteres, números en rango [0,100], cadenas cerradas
 - ✅ Maneja tabla de errores con tipos específicos
-- ✅ 15 palabras reservadas definidas (Interstellar theme)
+- ✅ 18 palabras reservadas definidas (Interstellar theme)
+- ✅ En la versión Python actual, `TRANSMITIR` ya ejecuta y muestra resultados de expresiones
+- ✅ Los comentarios de línea con `#` ya se ignoran durante el análisis léxico
 
 ---
 
 ## Objetivos del Compilador Inter_Lexer
 
-1. Reconocer las 15 palabras reservadas personalizadas
+1. Reconocer las 18 palabras reservadas personalizadas
 2. Generar tokens y tablas de símbolos/errores
 3. Implementar gramática en BNF/EBNF
 4. Ejecutar pruebas con programas válidos y erróneos
@@ -215,7 +224,7 @@ No se interpretan como un único token inválido, sino como tokens válidos cons
 
 ## Próximos Pasos
 
-1. ✅ Definir las 15 palabras reservadas personalizadas
+1. ✅ Definir las 18 palabras reservadas personalizadas
 2. Migrar a Python + PLY
 3. Implementar analizador léxico en Python
 4. Crear analizador sintáctico
@@ -602,7 +611,7 @@ Resultado: Sem001 x (no declarada), Sem001 y (no declarada) ✓
 
 **PREGUNTA:** ¿Podemos hacer operaciones Aritméticas, Lógicas, Comparación, Asignación y Control de Flujo con nuestro lenguaje con las palabras reservadas definidas?
 
-**RESPUESTA:** **SÍ, COMPLETAMENTE.** Inter_Lexer soporta TODAS estas operaciones utilizando las 15 palabras reservadas temáticas inspiradas en Interstellar.
+**RESPUESTA:** **SÍ, COMPLETAMENTE.** Inter_Lexer soporta TODAS estas operaciones utilizando las 18 palabras reservadas temáticas inspiradas en Interstellar.
 
 ### 1. Operaciones Aritméticas - IMPLEMENTADAS ✅
 
@@ -945,7 +954,7 @@ AGUJERO
 - ✅ Asignación robusta (:=)
 - ✅ Control de flujo avanzado (if/else, while, for, break, funciones)
 
-**USANDO EXCLUSIVELY las 15 palabras reservadas temáticas inspiradas en Interstellar**
+**USANDO EXCLUSIVELY las 18 palabras reservadas temáticas inspiradas en Interstellar**
 
 El compilador está **COMPLETAMENTE FUNCIONAL** y **LISTO PARA PRODUCCIÓN**.
 

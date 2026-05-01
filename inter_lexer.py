@@ -13,6 +13,7 @@ from src.lexer import Lexer
 from src.parser import Parser
 from src.derivation_tree import DerivationTree, GrammarVisualizer
 from src.semantic_analyzer import SemanticAnalyzer
+from src.interpreter import Interpreter, ExecutionError
 
 # Códigos ANSI de color - Temática Interstellar
 CIAN = "\033[36m"      # Tokens y símbolos (espacio)
@@ -185,10 +186,40 @@ def main():
         print(colored(f"Total de símbolos: {colored(str(len(semantic_analyzer.symbol_table.get_all_symbols())), VERDE)}", CIAN))
     else:
         print(colored("(AST vacío o error en análisis sintáctico)", AMARILLO))
+
+    # FASE 4: EJECUCIÓN
+    can_execute = (
+        not lexer.error_table.has_errors()
+        and not parser.errors
+        and semantic_error_table is not None
+        and not semantic_error_table.has_errors()
+        and ast is not None
+        and bool(ast.children)
+    )
+
+    if can_execute:
+        print(f"\n{colored('='*60, CIAN)}")
+        print(colored("FASE 4: EJECUCIÓN", CIAN + NEGRITA))
+        print(colored('='*60, CIAN))
+
+        try:
+            interpreter = Interpreter()
+            outputs = interpreter.execute(ast)
+
+            print(f"\n{colored('Salida del programa:', CIAN + NEGRITA)}")
+            print(colored('─' * 60, CIAN))
+
+            if outputs:
+                for value in outputs:
+                    print(colored(value, VERDE))
+            else:
+                print(colored('(El programa no generó salida)', AMARILLO))
+        except ExecutionError as execution_error:
+            print(colored(f"Error en ejecución: {execution_error}", ROJO + NEGRITA))
     
-    # PASO 4: TABLA UNIFICADA DE ERRORES DEL COMPILADOR
+    # PASO 5: TABLA UNIFICADA DE ERRORES DEL COMPILADOR
     print(f"\n{colored('='*60, CIAN)}")
-    print(colored("PASO 4: TABLA DE ERRORES DEL COMPILADOR", CIAN + NEGRITA))
+    print(colored("PASO 5: TABLA DE ERRORES DEL COMPILADOR", CIAN + NEGRITA))
     print(colored('='*60, CIAN))
     
     has_errors = False

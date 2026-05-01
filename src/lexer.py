@@ -67,6 +67,17 @@ class Lexer:
         """Salta espacios en blanco"""
         while not self.is_eof() and self.peek().isspace():
             self.get()
+
+    def skip_ignored(self) -> None:
+        """Salta espacios y comentarios de línea."""
+        while True:
+            self.skip_whitespace()
+
+            if self.is_eof() or self.peek() != '#':
+                break
+
+            while not self.is_eof() and self.peek() != '\n':
+                self.get()
     
     # ==================== Lectura de Tokens ====================
     
@@ -309,7 +320,7 @@ class Lexer:
     
     def next_token(self) -> Token:
         """Retorna el siguiente token"""
-        self.skip_whitespace()
+        self.skip_ignored()
         
         if self.is_eof():
             return Token(TokenType.END, "", self.line, self.column)

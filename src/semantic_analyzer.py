@@ -120,19 +120,20 @@ class SemanticAnalyzer:
     
     def _visit_assignment(self, node: Assignment) -> None:
         """Procesa una asignación"""
-        # Validar que variable existe
-        if not self.symbol_table.exists(node.name):
-            self.error_table.add_undefined_variable(
-                node.name, node.line, node.column
-            )
-            return
-        
-        # Obtener tipo de variable
-        var_symbol = self.symbol_table.lookup(node.name)
-        var_type = var_symbol.dtype if var_symbol else DataType.UNKNOWN
-        
         # Obtener tipo del valor asignado
         value_type = self._visit(node.value)
+
+        # Permitir declaración implícita en la primera asignación
+        var_symbol = self.symbol_table.lookup(node.name)
+        if not var_symbol:
+            inferred_type = value_type if value_type else DataType.UNKNOWN
+            self.symbol_table.declare(
+                node.name, inferred_type, SymbolKind.VARIABLE,
+                node.line, node.column, is_initialized=True
+            )
+            return
+
+        var_type = var_symbol.dtype if var_symbol else DataType.UNKNOWN
         
         # Validar compatibilidad de tipos
         if not TypeCompatibility.is_assignment_valid(var_type, value_type):

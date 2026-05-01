@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Implementación en Python del analizador léxico para el compilador Inter_Lexer, migrado desde C++ a Python 3.8+.
+Implementación en Python del analizador léxico para el compilador Inter_Lexer, migrado desde C++ a Python 3.8+ se inica el programa en consola con ¨./inter_lexer.py¨.
 
 ## Archivos
 
